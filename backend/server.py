@@ -376,7 +376,15 @@ async def get_categories():
 async def get_sources():
     """Get news sources"""
     sources = await db.sources.find({"is_active": True}).to_list(length=None)
-    return {"sources": sources}
+    
+    # Convert ObjectId to string for JSON serialization
+    formatted_sources = []
+    for source in sources:
+        if "_id" in source:
+            source["_id"] = str(source["_id"])
+        formatted_sources.append(source)
+    
+    return {"sources": formatted_sources}
 
 @app.get("/api/health")
 async def health_check():
