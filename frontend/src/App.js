@@ -32,11 +32,15 @@ function App() {
   // Trigger manual news fetch
   const triggerNewsFetch = async () => {
     try {
+      setLoading(true);
       await fetch(`${BACKEND_URL}/api/fetch-news`, { method: 'POST' });
       // Wait a bit then refresh
-      setTimeout(fetchNews, 5000);
+      setTimeout(() => {
+        fetchNews();
+      }, 8000);
     } catch (error) {
       console.error('Error triggering news fetch:', error);
+      setLoading(false);
     }
   };
 
